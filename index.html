@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="slides-format" content="viewport" />
+  <title>clase-futbol-trauma-genitourinario-40-v2.slides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#08142d;
+      --bg2:#0d224a;
+      --panel:rgba(255,255,255,.08);
+      --line:rgba(255,255,255,.14);
+      --text:#f7fbff;
+      --muted:#d6e2ff;
+      --gold:#ffd24c;
+      --green:#2ed3b7;
+      --red:#ff6b7a;
+      --white:#fff;
+      --shadow:0 18px 44px rgba(0,0,0,.28)
+    }
+    *{box-sizing:border-box}
+
+    html,body{
+      margin:0;
+      width:100%;
+      height:100%;
+      overflow:auto; /* permite scroll en móvil */
+      background:radial-gradient(circle at top,#163a78 0%,var(--bg2) 35%,var(--bg) 100%);
+      color:var(--text);
+      font-family:'Montserrat',sans-serif;
+    }
+
+    .deck{
+      position:relative;
+      width:100vw;
+      min-height:100vh;
+    }
+
+    .slide{
+      position:absolute;
+      inset:0;
+      padding:28px;
+      display:grid;
+      place-items:center;
+      opacity:0;
+      pointer-events:none;
+      transform:scale(.985);
+      transition:opacity .45s ease,transform .45s ease;
+      overflow:hidden;
+    }
+    .slide.active{
+      opacity:1;
+      pointer-events:auto;
+      transform:scale(1);
+    }
+
+    .frame{
+      position:relative;
+      width:min(1280px,95vw);
+      height:min(720px,90vh);
+      padding:24px 28px 52px;
+      border-radius:26px;
+      background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05));
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .bgball{
+      position:absolute;
+      right:-90px;
+      top:-90px;
+      width:280px;
+      height:280px;
+      border-radius:50%;
+      background:radial-gradient(circle at 35% 35%,rgba(255,210,76,.48),rgba(255,210,76,.08) 55%,transparent 56%);
+    }
+    .bgball2{
+      position:absolute;
+      left:-70px;
+      bottom:-70px;
+      width:230px;
+      height:230px;
+      border-radius:50%;
+      background:radial-gradient(circle at 50% 50%,rgba(46,211,183,.26),rgba(46,211,183,.05) 58%,transparent 60%);
+    }
+    .pitch{
+      position:absolute;
+      inset:0;
+      opacity:.12;
+      background:
+        linear-gradient(to right,transparent 0 7%,#fff 7.15%,transparent 7.3% 92.7%,#fff 92.85%,transparent 93%),
+        linear-gradient(to bottom,transparent 0 12%,#fff 12.15%,transparent 12.3% 87.7%,#fff 87.85%,transparent 88%);
+    }
+
+    .top{
+      position:relative;
+      z-index:2;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      margin-bottom:10px;
+    }
+    .tag{
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--gold);
+      font-weight:800;
+    }
+    .pill{
+      padding:8px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    h1,h2,h3{
+      margin:0;
+      font-family:'Bebas Neue',sans-serif;
+      letter-spacing:.03em;
+      line-height:.95;
+    }
+    h1{font-size:clamp(42px,5.4vw,78px)}
+    h2{font-size:clamp(30px,4vw,54px)}
+    h3{font-size:clamp(22px,2.4vw,32px)}
+
+    p,li,td,th{
+      font-size:clamp(15px,1.4vw,22px);
+      line-height:1.34;
+    }
+    ul{margin:8px 0 0 0;padding-left:18px}
+    li{margin:7px 0}
+    .muted{color:var(--muted)}
+    .deck .card p,.deck .card li{font-size:clamp(16px,1.5vw,22px)}
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:18px;
+      height:calc(100% - 54px);
+    }
+    .cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.05));
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:16px;
+      overflow:hidden;
+    }
+    .center{text-align:center}
+    .stat{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:42px;
+      color:var(--gold);
+      line-height:.9;
+    }
+    .img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:20px;
+      border:1px solid var(--line);
+      cursor:pointer;
+    }
+
+    .content{
+      position:relative;
+      z-index:2;
+      height:calc(100% - 54px);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .fit{flex:1;min-height:0}
+
+    .table{width:100%;border-collapse:collapse}
+    .table th,.table td{
+      border-bottom:1px solid var(--line);
+      padding:8px 6px;
+      vertical-align:top;
+    }
+    .small{font-size:13px}
+    .footer{
+      position:absolute;
+      left:28px;
+      right:28px;
+      bottom:16px;
+      display:flex;
+      justify-content:flex-end;
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:#dce8ff;
+      z-index:2;
+    }
+
+    .nav{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:12px;
+      z-index:99;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:8px 16px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(7,14,28,.8);
+      backdrop-filter:blur(8px);
+    }
+    .nav button{
+      width:38px;
+      height:38px;
+      border:none;
+      border-radius:50%;
+      background:rgba(255,255,255,.12);
+      color:#fff;
+      font-size:20px;
+      cursor:pointer;
+    }
+    .dots{
+      display:flex;
+      gap:6px;
+      max-width:45vw;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:rgba(255,255,255,.26);
+      cursor:pointer;
+    }
+    .dot.active{background:var(--gold);transform:scale(1.25)}
+
+    .reveal{opacity:0;transform:translateY(12px)}
+    .banner{
+      padding:10px 14px;
+      border-radius:16px;
+      background:rgba(255,210,76,.12);
+      border:1px solid rgba(255,210,76,.24);
+      color:#fff6cf;
+      font-weight:700;
+    }
+    .green{color:#bff8eb}
+    .red{color:#ffd0d5}
+    .num{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:24px;
+      color:var(--green);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width:980px){
+      .slide{
+        position:static;     /* deja de ser full-screen fijo */
+        padding:16px;
+      }
+      .frame{
+        width:100%;
+        height:auto;
+        padding:18px 16px 40px;
+        border-radius:0;
+      }
+      .content{
+        height:auto;
+      }
+      .hero,
+      .cols2,
+      .cols3,
+      .cols4{
+        grid-template-columns:1fr;
+        gap:12px;
+        height:auto;
+      }
+      .footer{
+        position:static;
+        margin-top:8px;
+        left:auto;
+        right:auto;
+      }
+      .nav{
+        bottom:8px;
+        padding:6px 10px;
+      }
+      .nav button{
+        width:32px;
+        height:32px;
+        font-size:18px;
+      }
+      p,li,td,th{
+        font-size:14px;
+      }
+    }
+
+    /* Lightbox */
+    #lightbox{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.8);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+    }
+    #lightbox-img{
+      max-width:90vw;
+      max-height:90vh;
+      border-radius:20px;
+      box-shadow:0 20px 50px rgba(0,0,0,.6);
+      border:4px solid #ffffff;
+    }
+  </style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<div class="nav"><button onclick="move(-1)">‹</button><div class="dots" id="dots"></div><button onclick="move(1)">›</button></div>
+
+<div id="lightbox">
+  <img id="lightbox-img" src="" alt="Imagen ampliada">
+</div>
+
+<script>
+const slides = [
+{section:'Apertura', title:'Trauma genitourinario en el fútbol', type:'hero', rightImg:'img/futbol-portada-ronaldo.jpg', body:[`Lesiones frecuentes por balonazo, rodillazo, patada, caída o choque directo.`,`Objetivo: reconocer, estabilizar y decidir traslado oportuno.`,`Enfoque: alumnos en atención simulada.`]},
+{section:'Ruta', title:'Qué aprenderán hoy', type:'cards3', cards:[['Reconocer','Mecanismos de lesión y estructuras vulnerables.', 'img/futbol-reconocer.jpg'],['Actuar','ABCDE, alivio del dolor, protección y traslado.', 'img/futbol-actuar.jpg'],['Decidir','Signos de alarma y prioridades en campo.', 'img/futbol-decidir.jpg']]},
+{section:'Ruta', title:'Mapa de la sesión', type:'cards4', cards:[['1','Anatomía aplicada', 'img/icon-anatomia.jpg'],['2','Trauma escrotal/testicular', 'img/icon-escroto.jpg'],['3','Trauma peneano', 'img/icon-pene.jpg'],['4','Retención aguda de orina', 'img/icon-retencion.jpg']]},
+{section:'Anatomía', title:'Escroto: qué debes ubicar', type:'bullets-img', bullets:['Piel escrotal y bolsas que contienen los testículos.','Cordón espermático como estructura clave.','Aumento rápido de volumen orienta a lesión importante.','Dolor intenso puede acompañarse de náuseas y ansiedad.'], img:'img/anatomia-escroto-testiculos.jpg'},
+{section:'Anatomía', title:'Testículos: por qué son vulnerables', type:'bullets-doubleimg', bullets:['Reciben golpes directos en jugadas o balonazos.','Puede aparecer edema, hematoma o sospecha de rotura.','El dolor intenso no siempre distingue lesión leve de grave.','La evolución clínica y el examen orientan la urgencia.'], img1:'img/anatomia-testiculos.jpg', img2:'img/futbol-golpe-genital-1.jpg'},
+{section:'Anatomía', title:'Pene y uretra: puntos críticos', type:'bullets-img', bullets:['Los cuerpos cavernosos pueden sangrar mucho si se lesionan.','La uretra puede afectarse en traumas severos.','Sangre en meato o imposibilidad para orinar son datos de alarma.','Evita procedimientos fuera de tus competencias.'], img:'img/anatomia-pene-uretra.png'},
+{section:'Anatomía', title:'Del conocimiento anatómico a la decisión', type:'cards3', cards:[['Golpe cerrado','Piensa en dolor, edema, hematoma, observación y traslado.','img/futbol-golpe-cerrado.jpg'],['Herida abierta','Piensa en sangrado, cobertura y traslado prioritario.','img/futbol-herida-abierta.jpg'],['Síntomas urinarios','Piensa en uretra, vejiga, próstata y necesidad hospitalaria.','img/futbol-sintomas-urinarios.jpg']]},
+{section:'Mecanismos', title:'Cómo se lesionan en fútbol', type:'cards4', cards:[['Balonazo','Golpe directo de alta velocidad.','img/futbol-balonazo.jpeg'],['Rodillazo','Choque cercano y focal.','img/futbol-rodillazo.jpg'],['Patada','Mecanismo directo y dolor súbito.','img/futbol-patada.jpg'],['Caída/choque','Compresión contra piso o poste.','img/futbol-caida-choque.jpg']]},
+{section:'ABCDE', title:'Regla central de toda la clase', type:'banner', text:'Nunca te vayas primero al genital. En trauma, primero ABCDE y luego examen dirigido.'},
+{section:'ABCDE', title:'A y B en trauma deportivo', type:'bullets', bullets:['A: paciente habla, responde y protege vía aérea.','B: observa frecuencia respiratoria y trabajo ventilatorio.','El dolor puede causar hiperventilación.','Si hay trauma mayor, busca lesiones asociadas.']},
+{section:'ABCDE', title:'C, D y E en trauma deportivo', type:'bullets', bullets:['C: pulso, presión, perfusión y sangrado visible.','D: dolor, respuesta neurológica y ansiedad.','E: exposición respetuosa, privacidad y exploración focal.','Cubrir de nuevo al paciente al terminar.']},
+{section:'Campo', title:'Conductas generales correctas', type:'cards3', cards:[['Sí','Analgesia según protocolo, soporte y monitorización.','img/futbol-analgesia.jpg'],['Sí','Compresa fría y elevación suave si está indicado.','img/futbol-compresa-fria.jpg'],['No','Maniobras bruscas, compresión dolorosa o procedimientos sin competencia.','img/futbol-error-maniobra.jpg']]},
+{section:'Escenario 1', title:'Caso inicial: balonazo en genitales', type:'bullets-img', bullets:['Jugador de 22 años.','Dolor 9/10, náuseas y dificultad para caminar.','Escroto aumentado de tamaño.','No presenta compromiso de vía aérea.'], img:'img/futbol-caso-balonazo.jpg'},
+{section:'Escenario 1', title:'Qué observas en el examen', type:'cards4', cards:[['Inspección','Edema y equimosis.','img/examen-inspeccion.jpg'],['Palpación suave','Dolor marcado.','img/examen-palpacion.jpg'],['Estado general','Ansiedad y postura antiálgica.','img/examen-estado-general.jpg'],['Circulación','Taquicardia por dolor o estrés.','img/examen-circulacion.jpg']]},
+{section:'Escenario 1', title:'Qué haces primero', type:'bullets', bullets:['Aplicar ABCDE completo.','Cuantificar dolor con EVA.','Explicar el examen al paciente.','Preservar intimidad y confort.']},
+{section:'Escenario 1', title:'Manejo inicial del trauma escrotal', type:'bullets', bullets:['Analgesia según protocolo local.','Soporte escrotal o elevación suave.','Compresas frías si están permitidas.','Evitar manipulación repetida.']},
+{section:'Escenario 1', title:'Signos de alarma', type:'cards4', cards:[['Dolor persistente intenso','No mejora o empeora.','img/alarma-dolor.jpg'],['Hematoma grande','Aumento rápido de volumen.','img/alarma-hematoma.jpg'],['Náuseas/vómitos intensos','Sugieren mayor compromiso.','img/alarma-nauseas.jpg'],['Deterioro general','Palidez, sudoración o hipotensión.','img/alarma-deterioro.jpg']]},
+{section:'Escenario 1', title:'Decisión final en este caso', type:'banner', text:'Si hay dolor intenso persistente, hematoma importante o sospecha de lesión grave, el traslado es urgente.'},
+{section:'Escenario 2', title:'Trauma peneano: idea clave', type:'bullets-img', bullets:['Menos frecuente en fútbol que el trauma escrotal.','Sirve para entrenar control de sangrado y prioridad de traslado.','Pensar en hemorragia y posible lesión uretral.','Actuar con máxima delicadeza.'], img:'img/futbol-trauma-peneano.jpg'},
+{section:'Escenario 2', title:'Cuando hay sangrado visible', type:'bullets', bullets:['Presión directa con cobertura limpia.','Evaluar perfusión y signos de shock.','No perder tiempo en manipulaciones innecesarias.','Traslado prioritario a centro resolutivo.']},
+{section:'Escenario 2', title:'Si existiera amputación o sección', type:'cards3', cards:[['Muñón','Cobertura limpia y control de sangrado.','img/muñon-cobertura.jpg'],['Segmento','Gasa húmeda, bolsa limpia y frío indirecto.','img/segmento-conservacion.jpg'],['Traslado','Comunicar hora del evento y medidas realizadas.','img/traslado-urgente.jpg']]},
+{section:'Escenario 2', title:'Errores que debes evitar', type:'cards4', cards:[['Error 1','Hielo directo sobre tejido.','img/error-hielo-directo.jpg'],['Error 2','Lavado agresivo innecesario.','img/error-lavado.jpg'],['Error 3','Torniquetes improvisados sin criterio.','img/error-torniquete.jpg'],['Error 4','Demorar traslado por curaciones extensas.','img/error-demora-traslado.jpg']]},
+{section:'Escenario 3', title:'Retención aguda de orina', type:'bullets-img', bullets:['Paciente con dolor suprapúbico e imposibilidad para orinar.','Puede existir globo vesical palpable.','Genera ansiedad y dolor intenso.','Requiere resolución en nivel hospitalario según competencias.'], img:'img/globo-vesical.jpg'},
+{section:'Escenario 3', title:'Qué preguntas haces', type:'cards4', cards:[['Antecedentes','Próstata, cirugías, uretra.','img/pregunta-antecedentes.jpg'],['Tiempo','¿Cuánto lleva sin orinar?','img/pregunta-tiempo.jpg'],['Síntomas','Fiebre, hematuria, dolor lumbar.','img/pregunta-sintomas.jpg'],['Fármacos','Medicamentos que dificulten la micción.','img/pregunta-farmacos.jpg']]},
+{section:'Escenario 3', title:'Manejo prehospitalario', type:'bullets', bullets:['Analgesia y contención.','Monitorización básica.','No forzar maniobras fuera de competencia.','Coordinar derivación para resolución hospitalaria.']},
+{section:'Decisión', title:'Qué trasladas en tu reporte', type:'cards4', cards:[['Mecanismo','Balonazo, patada, rodillazo, corte.','img/reporte-mecanismo.jpg'],['Tiempo','Minutos desde el evento.','img/reporte-tiempo.png'],['Hallazgos','Dolor, edema, hematoma, sangrado.','img/reporte-hallazgos.jpg'],['Conducta','Analgesia, frío, cobertura, soporte.','img/reporte-conducta.jpg']]},
+{section:'Simulación', title:'Estructura de la estación', type:'cards4', cards:[['1 min','Lectura del caso','img/estacion-lectura.jpg'],['6 min','Atención simulada','img/estacion-atencion.jpg'],['3 min','Debriefing','img/estacion-debriefing.jpg'],['10 min','Rotación completa','img/estacion-rotacion.jpg']]},
+{section:'Simulación', title:'Roles dentro del equipo', type:'cards3', cards:[['Líder','Ordena ABCDE y toma decisiones.','img/rol-lider.jpg'],['Operador','Ejecuta analgesia, soporte y monitorización.','img/rol-operador.jpg'],['Comunicador','Habla con paciente y reporta al receptor.','img/rol-comunicador.jpg']]},
+{section:'Simulación', title:'Privacidad y trato digno', type:'bullets-img', bullets:['Presentarte y explicar lo que harás.','Pedir permiso antes de exponer la zona.','Cubrir el resto del cuerpo.','Hablar con lenguaje clínico y respetuoso.'], img:'img/privacidad-trato-digno.jpg'},
+{section:'Práctica', title:'Checklist del alumno', type:'table', rows:[['ABCDE','Lo completa en orden.'],['Dolor','Usa EVA y reevalúa.'],['Examen','Inspección dirigida y cuidadosa.'],['Conducta','Analgesia, soporte, frío si procede.'],['Decisión','Traslado cuando hay alarma.']]},
+{section:'Práctica', title:'Errores frecuentes del alumno', type:'cards4', cards:[['1','Ir directo al genital y olvidar ABCDE.','img/error-alumno-abcde.jpg'],['2','Examinar sin explicar.','img/error-alumno-explicar.jpg'],['3','Manipular demasiado la zona dolorosa.','img/error-alumno-manipulacion.jpg'],['4','No reconocer signos de alarma.','img/error-alumno-alarma.jpg']]},
+{section:'Cálculo', title:'Ejercicio 1: EVA promedio', type:'calc', q:'Dolores reportados: 8, 9, 6 y 7.', a:'Promedio = 7.5'},
+{section:'Cálculo', title:'Ejercicio 2: tiempo total', type:'calc', q:'4 min hasta ambulancia + 6 min de estabilización + 18 min de traslado.', a:'Tiempo total = 28 minutos'},
+{section:'Cálculo', title:'Ejercicio 3: puntaje OSCE', type:'calc', q:'5 criterios, 2 puntos cada uno. Aprobación desde 8 puntos.', a:'Puntaje máximo = 10'},
+{section:'Cálculo', title:'Ejercicio 4: organización del grupo', type:'calc', q:'24 alumnos en equipos de 4.', a:'6 equipos. Si hay 3 estaciones, se trabajan 2 rondas.'},
+{section:'Integración', title:'Caso integrador corto', type:'bullets', bullets:['Jugador recibe rodillazo y presenta dolor intenso con aumento de volumen.','Está consciente, pero sudoroso y muy ansioso.','Tu tarea: evaluar, aliviar y decidir traslado.','Describe en orden tus acciones.']},
+{section:'Integración', title:'Respuesta esperada del caso', type:'bullets', bullets:['ABCDE completo.','Evaluación del dolor.','Examen focal respetuoso.','Analgesia, soporte, frío si aplica y traslado urgente por signos de gravedad.']},
+{section:'Repaso', title:'Tres mensajes que no debes olvidar', type:'cards3', cards:[['1','No minimizar el golpe genital.','img/repaso-no-banalices.jpg'],['2','Primero ABCDE, luego examen local.','img/repaso-abcde.jpg'],['3','Si hay alarma, traslado urgente.','img/repaso-traslado.jpg']]},
+{section:'Cierre', title:'Objetivo logrado', type:'cards4', cards:[['Reconociste','mecanismos comunes','img/cierre-reconocer.jpg'],['Aplicaste','ABCDE y manejo inicial','img/cierre-aplicar.jpg'],['Diferenciaste','signos leves y de alarma','img/cierre-diferenciar.jpg'],['Preparaste','tu actuación simulada','img/cierre-actuacion.jpg']]},
+{section:'Cierre', title:'Trauma genitourinario en fútbol', type:'hero2', rightImg:'img/futbol-messi-cierre.jpg', body:[`Atender bien es reconocer pronto, actuar con respeto y no retrasar el traslado cuando hay gravedad.`,`Tu desempeño mejora cuando piensas en anatomía, mecanismo y signos de alarma al mismo tiempo.`]}
+];
+
+function cardHTML(title,text,img){
+  return `<div class="card reveal"><div class="num">${title}</div><p>${text}</p>${
+    img?`<div style="margin-top:10px;"><img src="${img}" alt="Imagen asociada" class="img" style="max-width:100%;height:140px;object-fit:cover;"></div>`:''
+  }</div>`;
+}
+
+function renderSlide(s,i,total){
+  let inner='';
+  if(s.type==='hero') inner=`<div class="hero fit"><div style="display:flex;flex-direction:column;justify-content:center;gap:14px"><div class="tag reveal">${s.section}</div><h1 class="reveal">${s.title}</h1>${s.body.map(t=>`<p class="muted reveal">${t}</p>`).join('')}</div><div class="reveal"><img class="img" src="${s.rightImg}" alt="Imagen deportiva" width="1200" height="800"></div></div>`;
+  if(s.type==='hero2') inner=`<div class="hero fit"><div style="display:flex;flex-direction:column;justify-content:center;gap:14px"><div class="tag reveal">${s.section}</div><h1 class="reveal">${s.title}</h1>${s.body.map(t=>`<p class="muted reveal">${t}</p>`).join('')}</div><div class="reveal"><img class="img" src="${s.rightImg}" alt="Imagen deportiva" width="1618" height="2160"></div></div>`;
+  if(s.type==='bullets') inner=`<div class="content"><div class="tag reveal">${s.section}</div><h2 class="reveal">${s.title}</h2><div class="card fit reveal"><ul>${s.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div></div>`;
+  if(s.type==='bullets-img') inner=`<div class="content"><div class="tag reveal">${s.section}</div><h2 class="reveal">${s.title}</h2><div class="cols2 fit"><div class="card reveal"><ul>${s.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div><div class="reveal"><img class="img" src="${s.img}" alt="Imagen anatómica o deportiva" width="800" height="600"></div></div></div>`;
+  if(s.type==='bullets-doubleimg') inner=`<div class="content"><div class="tag reveal">${s.section}</div><h2 class="reveal">${s.title}</h2><div class="cols2 fit"><div class="card reveal"><ul>${s.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div><div class="cols2 reveal"><img class="img" src="${s.img1}" alt="Imagen anatómica" width="800" height="600"><img class="img" src="${s.img2}" alt="Imagen futbolística" width="800" height="600"></div></div></div>`;
+  if(s.type==='cards3') inner=`<div class="content"><div class="tag reveal">${s.section}</div><h2 class="reveal">${s.title}</h2><div class="cols3 fit">${s.cards.map(c=>cardHTML(c[0],c[1],c[2])).join('')}</div></div>`;
+  if(s.type==='cards4') inner=`<div class="content"><div class="tag reveal">${s.section}</div><h2 class="reveal">${s.title}</h2><div class="cols4 fit">${s.cards.map(c=>cardHTML(c[0],c[1],c[2])).join('')}</div></div>`;
+  if(s.type==='banner') inner=`<div class="content" style="justify-content:center"><div class="tag reveal">${s.section}</div><h2 class="reveal">${s.title}</h2><div class="banner reveal">${s.text}</div></div>`;
+  if(s.type==='table') inner=`<div class="content"><div class="tag reveal">${s.section}</div><h2 class="reveal">${s.title}</h2><div class="card fit reveal"><table class="table"><thead><tr><th>Criterio</th><th>Meta del alumno</th></tr></thead><tbody>${s.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div></div>`;
+  if(s.type==='calc') inner=`<div class="content" style="justify-content:center"><div class="tag reveal">${s.section}</div><h2 class="reveal">${s.title}</h2><div class="cols2 fit"><div class="card reveal"><h3>Planteamiento</h3><p>${s.q}</p></div><div class="card reveal"><h3>Resultado</h3><p class="green">${s.a}</p></div></div></div>`;
+  return `<section class="slide ${i===0?'active':''}" data-slide="${i+1}"><div class="frame"><div class="bgball"></div><div class="bgball2"></div><div class="pitch"></div><div class="top"><div></div><div class="pill">Diapositiva ${i+1}</div></div>${inner}<div class="footer"><span>${i+1} / ${total}</span></div></div></section>`;
+}
+
+const deck=document.getElementById('deck');
+deck.innerHTML=slides.map((s,i)=>renderSlide(s,i,slides.length)).join('');
+
+const dots=document.getElementById('dots');
+slides.forEach((s,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>go(i+1);
+  dots.appendChild(d);
+});
+
+let current=1;
+const all=[...document.querySelectorAll('.slide')];
+
+function animate(sl){
+  sl.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transition='none';
+    el.style.opacity='0';
+    el.style.transform='translateY(12px)';
+    el.offsetHeight;
+    el.style.transition=`opacity .34s ease ${i*0.05}s, transform .34s ease ${i*0.05}s`;
+    el.style.opacity='1';
+    el.style.transform='translateY(0)';
+  });
+}
+
+function go(n){
+  all.forEach(s=>s.classList.remove('active'));
+  all[n-1].classList.add('active');
+  current=n;
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===n-1));
+  animate(all[n-1]);
+}
+
+function move(d){
+  let n=current+d;
+  if(n<1)n=all.length;
+  if(n>all.length)n=1;
+  go(n);
+}
+
+/* Teclado y mando PPT */
+document.addEventListener('keydown',function(e){
+  const k=e.key;
+  if(k==='ArrowRight' || k==='ArrowDown' || k==='PageDown' || k===' '){
+    e.preventDefault();
+    move(1);
+    return;
+  }
+  if(k==='ArrowLeft' || k==='ArrowUp' || k==='PageUp'){
+    e.preventDefault();
+    move(-1);
+    return;
+  }
+});
+
+/* Swipe táctil */
+let sx=0;
+document.addEventListener('touchstart',e=>sx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{
+  const dx=sx-e.changedTouches[0].clientX;
+  if(Math.abs(dx)>50)move(dx>0?1:-1);
+});
+
+/* Lightbox */
+const lightbox=document.getElementById('lightbox');
+const lightboxImg=document.getElementById('lightbox-img');
+
+document.body.addEventListener('click',function(e){
+  const t=e.target;
+  if(t && t.classList && t.classList.contains('img')){
+    lightboxImg.src=t.src;
+    lightbox.style.display='flex';
+  }
+});
+
+lightbox.addEventListener('click',function(){
+  lightbox.style.display='none';
+  lightboxImg.src='';
+});
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    lightbox.style.display='none';
+    lightboxImg.src='';
+  }
+});
+
+/* Primera animación */
+animate(all[0]);
+</script>
+</body>
+</html>
